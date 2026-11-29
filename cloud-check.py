@@ -12,6 +12,8 @@ SOURCE_OBSERVED_AT=None
 SOURCE_MANIFEST_CACHE=None
 MIRROR_API='https://api.github.com/repos/ummayummaaa/ondutymap-updater/contents/source-manifest.json?ref=source-mirror'
 class SourceReviewRequired(ValueError):pass
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,*args,**kwargs):return None
 def mirror_source_bytes(url):
  global SOURCE_OBSERVED_AT,SOURCE_MANIFEST_CACHE
  target=urllib.parse.urlparse(url)
@@ -161,7 +163,8 @@ def fetch_bytes(url):
   except SourceReviewRequired:raise
   except Exception as exc:print('Verified HTTPS source mirror unavailable: '+type(exc).__name__+' '+str(exc)[:160],file=sys.stderr)
  try:
-  with urllib.request.urlopen(req,timeout=10 if official else 35)as r:
+  open_url=urllib.request.build_opener(NoRedirect).open if official else urllib.request.urlopen
+  with open_url(req,timeout=10 if official else 35)as r:
    data=r.read(6000001)
    if len(data)>6000000:raise ValueError('Source exceeds size limit')
    return data
@@ -190,35 +193,55 @@ def ministry_fallback(url):
   return data
  finally:connection.close()
 
-def collect(site):
+def source_documents(index):
+ links=Links();links.feed(index.decode('utf-8'))
+ documents={}
+ for href,label in links.links:
+  date=date_in(label)
+  if not date or '.pdf' not in label.lower():continue
+  try:datetime.date.fromisoformat(date)
+  except ValueError:continue
+  url=urllib.parse.urljoin(SOURCE,href);target=urllib.parse.urlparse(url)
+  ids=urllib.parse.parse_qs(target.query).get('fdl',[])
+  if target.scheme!='https' or target.netloc!='www.moh.gov.gr' or target.fragment or len(ids)!=1 or not re.fullmatch(r'\d{1,12}',ids[0]):continue
+  revision_number=re.search(r'ΕΠΑΝΑΚΟΙΝΟΠΟΙΗΣΗ\s*(\d+)',label)
+  revision=(int(revision_number[1]) if revision_number else 1) if 'ΟΡΘΗ' in norm(label) else 0
+  source={'date':date,'sourceUrl':url,'sourceLabel':' '.join(label.split()),'sourceRevision':revision,'sourceId':ids[0]}
+  prior=documents.get(date)
+  if prior is None or (revision,int(ids[0]))>(prior['sourceRevision'],int(prior['sourceId'])):documents[date]=source
+ if not documents:raise ValueError('No recognizable schedule PDFs in the official index')
+ return documents
+
+def collect(site,full_horizon=False,full_horizon_if_supported=False):
  global SOURCE_MIRROR_ALLOWED,SOURCE_OBSERVED_AT,SOURCE_MANIFEST_CACHE
  site=site.rstrip('/');origin=urllib.parse.urlparse(site)
  if origin.scheme!='https' or origin.hostname not in {'attica-duty-hospitals.ioanniskotidism.chatgpt.site','ondutymap.gr','www.ondutymap.gr','ondutymap.ioanniskotidism.workers.dev'} or origin.port or origin.username or origin.password or origin.path or origin.query or origin.fragment:raise ValueError('Unexpected Site origin')
  SOURCE_MIRROR_ALLOWED=origin.hostname=='attica-duty-hospitals.ioanniskotidism.chatgpt.site';SOURCE_OBSERVED_AT=None;SOURCE_MANIFEST_CACHE=None
  config=json.loads(fetch_bytes(site+'/api/config'));directory=config['directory']
+ full_horizon=full_horizon or (full_horizon_if_supported and config.get('hospitalAuditHorizon') is True)
  today=datetime.datetime.now(ZoneInfo('Europe/Athens')).date();dates=[(today+datetime.timedelta(days=n)).isoformat()for n in [-1,0,1]]
- report={'runId':str(uuid.uuid4()),'method':'independent-pdfplumber-v1','days':[],'issues':[],'sources':[]}
- links=Links()
- try:links.feed(fetch_bytes(SOURCE).decode('utf-8'))
+ report={'runId':str(uuid.uuid4()),'startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'method':'independent-pdfplumber-v1','days':[],'issues':[],'sources':[],'sourceProbes':[]}
+ try:documents=source_documents(fetch_bytes(SOURCE))
  except Exception as exc:report['issues'].append('Official publication index unavailable: '+type(exc).__name__+' '+str(exc)[:160]);return report
  source_checked_at=(SOURCE_OBSERVED_AT or datetime.datetime.now(datetime.timezone.utc)).isoformat()
+ if full_horizon:
+  if SOURCE_MIRROR_ALLOWED:raise ValueError('Full horizon requires direct official sources')
+  horizon=(today+datetime.timedelta(days=14)).isoformat()
+  dates=sorted(set(dates[:2])|{date for date in documents if dates[0]<=date<=horizon})
  with tempfile.TemporaryDirectory(prefix='attica-independent-')as work:
   for date in dates:
+   source=documents.get(date)
+   if not source:
+    if date<=today.isoformat():report['issues'].append('No official PDF for '+date)
+    continue
+   probe={**source,'status':'source_download_error'}
+   report['sourceProbes'].append(probe)
    try:
-    candidates=[]
-    for href,label in links.links:
-     if date_in(label)!=date or '.pdf'not in label.lower():continue
-     url=urllib.parse.urljoin(SOURCE,href);u=urllib.parse.urlparse(url);fdl=urllib.parse.parse_qs(u.query).get('fdl',[''])[0]
-     if u.scheme!='https' or u.netloc!='www.moh.gov.gr' or not fdl.isdigit():continue
-     revision=(int(re.search(r'ΕΠΑΝΑΚΟΙΝΟΠΟΙΗΣΗ\s*(\d+)',label)[1])if re.search(r'ΕΠΑΝΑΚΟΙΝΟΠΟΙΗΣΗ\s*(\d+)',label)else 1)if 'ΟΡΘΗ'in norm(label)else 0
-     candidates.append((revision,int(fdl),url))
-    if not candidates:
-     if date<=today.isoformat():report['issues'].append('No official PDF for '+date)
-     continue
-    url=max(candidates)[2];data=fetch_bytes(url)
+    data=fetch_bytes(source['sourceUrl'])
     if not data.startswith(b'%PDF-'):raise ValueError('Not a PDF')
-    label=next(label for href,label in links.links if urllib.parse.urljoin(SOURCE,href)==url)
-    report['sources'].append({'date':date,'sourceHash':hashlib.sha256(data).hexdigest(),'sourceUrl':url,'sourceLabel':label})
+    source={**source,'sourceHash':hashlib.sha256(data).hexdigest()}
+    report['sources'].append(source)
+    probe.update(status='source_parse_error',sourceHash=source['sourceHash'],observedAt=(SOURCE_OBSERVED_AT or datetime.datetime.now(datetime.timezone.utc)).isoformat())
     path=pathlib.Path(work)/(date+'.pdf');path.write_bytes(data)
     with pdfplumber.open(path)as pdf:
      if not 1<=len(pdf.pages)<=12:raise ValueError('Unsupported page count')
@@ -230,13 +253,14 @@ def collect(site):
      if norm(note)=='ΠΑΡΑΤΗΡΗΣΕΙΣ':note=''
      targets=[h for h in directory if h['kind']=='hospital'and any(norm(a)in norm(note)for a in h['aliases'])]
      e['note']=''if targets and not any(h['id']==e['facilityId']for h in targets)else note
-    label=next(label for href,label in links.links if urllib.parse.urljoin(SOURCE,href)==url)
-    report['days'].append({'date':date,'sourceHash':hashlib.sha256(data).hexdigest(),'sourceUrl':url,'sourceLabel':label,'pagesReviewed':pages,'entries':[{k:e[k]for k in ['facilityId','specialty','start','end','note','restrictions']}for e in entries]})
+    probe['status']='extracted'
+    report['days'].append({**source,'pagesReviewed':pages,'entries':[{k:e[k]for k in ['facilityId','specialty','start','end','note','restrictions']}for e in entries]})
    except Exception as exc:report['issues'].append(date+': '+type(exc).__name__+' '+str(exc)[:180])
  # Candidate data are requested only AFTER independent extraction is complete.
- for date in [today.isoformat(),(today+datetime.timedelta(days=1)).isoformat()]:
-  try:json.loads(fetch_bytes(site+'/api/data?date='+date))
-  except Exception:report['issues'].append('Site data request failed: '+date)
+ if not full_horizon:
+  for date in [today.isoformat(),(today+datetime.timedelta(days=1)).isoformat()]:
+   try:json.loads(fetch_bytes(site+'/api/data?date='+date))
+   except Exception:report['issues'].append('Site data request failed: '+date)
  report['sourceCheckedAt']=(SOURCE_OBSERVED_AT.isoformat()if SOURCE_OBSERVED_AT else source_checked_at)
  return report
 
@@ -247,18 +271,31 @@ def verified_manifest(report,result):
  tomorrow=(today+datetime.timedelta(days=1)).isoformat()
  # A future source defect must not expire independently verified current days.
  # It remains explicitly published as blocked; the overall audit still fails.
- matched={d['date']for d in result.get('days',[])if not d.get('issues') and d.get('entries',0)>0}
- days=[{k:d[k]for k in ['date','sourceHash','sourceUrl','sourceLabel']}for d in report['days']if d['date']in matched]
+ matched={d['date']:d for d in result.get('days',[])if not d.get('issues') and d.get('entries',0)>0}
+ original_fields=('date','sourceHash','sourceUrl','sourceLabel')
+ days=[{k:d[k]for k in original_fields}for d in report['days']if d['date']in matched and d['date']<=tomorrow]
  if not required.issubset({d['date']for d in days}):raise ValueError('Required dates did not pass independent comparison')
- if any(not issue.startswith(tomorrow+':')for issue in report['issues']):raise ValueError('Unscoped source failure prevents manifest publication')
- blocked=[d for d in report.get('sources',[])if d['date']not in matched]
- if any(d['date']!=tomorrow for d in blocked):raise ValueError('Required source is blocked')
- if report['issues'] and not blocked:raise ValueError('Future source failure has no explicit blocked reference')
- return {'method':report['method'],'passed':True,'scope':'verified-days-only','checkedAt':report['sourceCheckedAt'],'runId':report['runId'],'days':days,'blockedDays':blocked}
+ probes={p['date']:p for p in report.get('sourceProbes',[])}
+ sources={p['date']:p for p in report.get('sources',[])}
+ if any(not ((match:=re.match(r'^(20\d\d-\d\d-\d\d):',issue)) and match[1]>=tomorrow and (match[1] in probes or match[1] in sources)) for issue in report['issues']):raise ValueError('Unscoped source failure prevents manifest publication')
+ blocked=[{k:d[k]for k in original_fields} for d in sources.values() if d['date']==tomorrow and d['date']not in matched]
+ manifest={'method':report['method'],'passed':True,'scope':'verified-days-only','checkedAt':report['sourceCheckedAt'],'runId':report['runId'],'days':days,'blockedDays':blocked}
+ if probes:
+  manifest['horizon']={'days':[],'blockedDays':[]}
+  for date,probe in probes.items():
+   metadata={k:probe[k] for k in ['date','sourceUrl','sourceLabel','sourceRevision','sourceId']}
+   if date in sources:metadata['sourceHash']=sources[date]['sourceHash']
+   if date in matched:
+    manifest['horizon']['days'].append({**metadata,'verifiedAt':matched[date].get('verifiedAt')or probe.get('observedAt')or report['sourceCheckedAt']})
+   else:
+    reason=probe['status'] if probe['status']!='extracted' else 'comparison_failed'
+    manifest['horizon']['blockedDays'].append({**metadata,'reason':reason})
+ return manifest
 
 def main():
- parser=argparse.ArgumentParser();parser.add_argument('--site',default='https://attica-duty-hospitals.ioanniskotidism.chatgpt.site');parser.add_argument('--output',default='cloud-audit-report.json');parser.add_argument('--manifest-output');parser.add_argument('--submit',action='store_true');args=parser.parse_args()
- report=collect(args.site);pathlib.Path(args.output).write_text(json.dumps(report,ensure_ascii=False))
+ parser=argparse.ArgumentParser();parser.add_argument('--site',default='https://attica-duty-hospitals.ioanniskotidism.chatgpt.site');parser.add_argument('--output',default='cloud-audit-report.json');parser.add_argument('--manifest-output');parser.add_argument('--submit',action='store_true')
+ horizon=parser.add_mutually_exclusive_group();horizon.add_argument('--full-horizon',action='store_true');horizon.add_argument('--full-horizon-if-supported',action='store_true');args=parser.parse_args()
+ report=collect(args.site,args.full_horizon,args.full_horizon_if_supported);pathlib.Path(args.output).write_text(json.dumps(report,ensure_ascii=False))
  print(json.dumps({'report':args.output,'runId':report['runId'],'days':[{'date':d['date'],'entries':len(d['entries'])}for d in report['days']],'issues':report['issues']},ensure_ascii=False))
  if args.submit:
   # Supply supported fresh Sites service access on stdin only; never in argv/files/output.
@@ -270,8 +307,6 @@ def main():
   if urllib.parse.urlparse(args.site).hostname.endswith('.chatgpt.site'):headers['OAI-Sites-Authorization']='Bearer '+token
   req=urllib.request.Request(args.site.rstrip('/')+'/api/cloud-audit',data=json.dumps(report).encode(),headers=headers)
   try:
-   class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self,*args,**kwargs):return None
    with urllib.request.build_opener(NoRedirect).open(req,timeout=35)as response:result=json.load(response)
    print(json.dumps(result,ensure_ascii=False))
    if args.manifest_output:
@@ -283,4 +318,5 @@ def main():
   except urllib.error.HTTPError as exc:
    print(json.dumps({'submitted':False,'error':'HTTPError','status':exc.code,'response':exc.read(1200).decode(errors='replace').replace(token,'[redacted]')}));sys.exit(1)
   except Exception as exc:print(json.dumps({'submitted':False,'error':type(exc).__name__}));sys.exit(1)
+ elif args.full_horizon and report['issues']:sys.exit(1)
 if __name__=='__main__':main()

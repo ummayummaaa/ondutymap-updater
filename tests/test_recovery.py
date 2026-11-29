@@ -36,5 +36,43 @@ class Recovery(unittest.TestCase):
    with self.assertRaises(checker.SourceReviewRequired):checker.fetch_bytes(checker.SOURCE)
    network.assert_not_called()
   checker.SOURCE_MIRROR_ALLOWED=False
+ def test_preferred_document_uses_explicit_revision_before_file_id(self):
+  html='''<a href="?fdl=19">ΔΕΥΤΕΡΑ 30 ΝΟΕΜΒΡΙΟΥ 2026.pdf</a>
+  <a href="?fdl=16">ΟΡΘΗ ΕΠΑΝΑΚΟΙΝΟΠΟΙΗΣΗ 2 ΔΕΥΤΕΡΑ 30 ΝΟΕΜΒΡΙΟΥ 2026.pdf</a>
+  <a href="?fdl=18">ΟΡΘΗ ΕΠΑΝΑΚΟΙΝΟΠΟΙΗΣΗ ΔΕΥΤΕΡΑ 30 ΝΟΕΜΒΡΙΟΥ 2026.pdf</a>
+  <a href="https://unofficial.example/?fdl=25">ΟΡΘΗ ΕΠΑΝΑΚΟΙΝΟΠΟΙΗΣΗ 3 ΔΕΥΤΕΡΑ 30 ΝΟΕΜΒΡΙΟΥ 2026.pdf</a>'''
+  source=checker.source_documents(html.encode())['2026-11-30']
+  self.assertEqual((source['sourceRevision'],source['sourceId']),(2,'16'))
+ def test_horizon_keeps_explicit_unread_future_reference(self):
+  import datetime
+  today=datetime.datetime.now(checker.ZoneInfo('Europe/Athens')).date()
+  dates=[(today+datetime.timedelta(days=n)).isoformat()for n in [-1,0,3]]
+  sources=[{'date':d,'sourceHash':'a'*64,'sourceUrl':checker.SOURCE+'?fdl='+str(n+1),'sourceLabel':d+'.pdf','sourceId':str(n+1),'sourceRevision':0}for n,d in enumerate(dates)]
+  timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
+  probes=[{**d,'status':'extracted','observedAt':timestamp}for d in sources[:2]]
+  unavailable={k:v for k,v in sources[2].items()if k!='sourceHash'}
+  probes.append({**unavailable,'status':'source_download_error'})
+  report={'method':'independent-pdfplumber-v1','runId':'test-run','sourceCheckedAt':timestamp,'days':sources[:2],'sources':sources[:2],'sourceProbes':probes,'issues':[dates[2]+': TLS error']}
+  result={'passed':False,'days':[{'date':d,'entries':1,'issues':[]}for d in dates[:2]]}
+  manifest=checker.verified_manifest(report,result)
+  self.assertEqual([d['date']for d in manifest['days']],dates[:2]);self.assertEqual(manifest['blockedDays'],[])
+  self.assertEqual(manifest['horizon']['blockedDays'],[{**unavailable,'reason':'source_download_error'}])
+  self.assertEqual(manifest['horizon']['days'][0]['verifiedAt'],timestamp)
+ def test_automatic_horizon_preserves_legacy_audit_request(self):
+  import datetime
+  site='https://ondutymap.ioanniskotidism.workers.dev'
+  today=datetime.datetime.now(checker.ZoneInfo('Europe/Athens')).date()
+  future=today+datetime.timedelta(days=3)
+  def index_link(date,source_id):
+   return f'<a href="?fdl={source_id}">{date.day} {checker.MONTHS[date.month-1]} {date.year}.pdf</a>'
+  index=(index_link(today,1)+index_link(future,2)).encode()
+  for supported in (False,True):
+   def fetch(url):
+    if url==site+'/api/config':return json.dumps({'directory':[],'hospitalAuditHorizon':supported}).encode()
+    if url==checker.SOURCE:return index
+    if url.startswith(checker.SOURCE+'?fdl='):raise OSError('Unavailable fixture')
+    return b'{}'
+   with patch.object(checker,'fetch_bytes',side_effect=fetch):report=checker.collect(site,full_horizon_if_supported=True)
+   self.assertEqual([p['date']for p in report['sourceProbes']],[today.isoformat(),future.isoformat()] if supported else [today.isoformat()])
 
 if __name__=='__main__':unittest.main()
