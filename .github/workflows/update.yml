@@ -1,6 +1,11 @@
 name: Update and independently verify OnDutyMap
 on:
   workflow_dispatch:
+    inputs:
+      hospitals_only:
+        description: 'Check only the independent hospital publications'
+        type: boolean
+        default: false
   schedule:
     - cron: '17,37,57 * * * *'
 permissions:
@@ -22,7 +27,7 @@ jobs:
         with:
           node-version: '22'
       - name: Collect and publish hospital website observations
-        continue-on-error: true
+        continue-on-error: ${{ !inputs.hospitals_only }}
         timeout-minutes: 3
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,24 +44,28 @@ jobs:
             echo '::warning::One or more hospital sources could not be used. Their statuses are in the published observations.'
           fi
       - uses: actions/setup-python@v5
+        if: ${{ !inputs.hospitals_only }}
         with:
           python-version: '3.12'
       - name: Install independent PDF parser
+        if: ${{ !inputs.hospitals_only }}
         run: python -m pip install --disable-pip-version-check pdfplumber==0.11.9
       - name: Verify recovery invariants
+        if: ${{ !inputs.hospitals_only }}
         run: python -m unittest discover -s tests
       - name: Import official schedules and verify stored PDF hashes
+        if: ${{ !inputs.hospitals_only }}
         env:
           UPDATER_TOKEN: ${{ secrets.UPDATER_TOKEN }}
         run: python run-update-with-retry.py
       - name: Independently compare originals and save public audit status
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && !inputs.hospitals_only }}
         env:
           UPDATER_TOKEN: ${{ secrets.UPDATER_TOKEN }}
         run: |
           node -e 'if (!process.env.UPDATER_TOKEN) process.exit(1); process.stdout.write(JSON.stringify({serviceToken:process.env.UPDATER_TOKEN}))' | python cloud-check.py --site https://ondutymap.ioanniskotidism.workers.dev --full-horizon-if-supported --output /tmp/ondutymap-audit.json --manifest-output /tmp/ondutymap-source-manifest.json --submit
       - name: Publish verified dates even when a future source needs review
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && !inputs.hospitals_only }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
