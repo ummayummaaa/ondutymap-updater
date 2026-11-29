@@ -21,6 +21,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Collect and publish hospital website observations
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --test tests/hospital-reports-manifest.test.mjs
+          source_status=0
+          manifest="$RUNNER_TEMP/ondutymap-hospital-reports.json"
+          node hospital-reports.mjs --horizon > "$manifest" || source_status=$?
+          if [ "$source_status" -gt 1 ]; then
+            exit "$source_status"
+          fi
+          node publish-hospital-reports.mjs "$manifest"
+          if [ "$source_status" -eq 1 ]; then
+            echo '::warning::One or more hospital sources could not be used. Their statuses are in the published observations.'
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -49,37 +66,3 @@ jobs:
             echo 'No fresh independently verified required dates; retaining prior evidence without renewing its timestamp.'
             exit 1
           fi
-      - name: Check hospital websites independently
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        run: |
-          primary=https://ondutymap.ioanniskotidism.workers.dev
-          reserve=https://attica-duty-hospitals.ioanniskotidism.chatgpt.site
-          site=
-          for candidate in "$primary" "$reserve"; do
-            if curl --fail --silent --show-error --max-time 10 "$candidate/api/config" |
-              node -e "let x='';process.stdin.on('data',c=>x+=c).on('end',()=>{try{if(JSON.parse(x).hospitalReportsAvailable!==true)process.exitCode=1}catch{process.exitCode=1}})"; then
-              site=$candidate
-              break
-            fi
-          done
-          if [ -z "$site" ]; then
-            echo 'Hospital reports endpoint is not yet available on either deployment.'
-            exit 0
-          fi
-          for day in "$(TZ=Europe/Athens date --date=yesterday +%F)" "$(TZ=Europe/Athens date +%F)"; do
-            curl --fail --silent --show-error --max-time 35 \
-              "$site/api/hospital-reports?date=$day" \
-              > "/tmp/ondutymap-hospital-reports-$day.json"
-            node - "$day" <<'NODE'
-          const date = process.argv[2];
-          const result = require('/tmp/ondutymap-hospital-reports-' + date + '.json');
-          if (result.date !== date || !Array.isArray(result.reports) || !result.checks?.length) {
-            throw Error('Hospital report readback did not contain the requested date and checks');
-          }
-          const issues = result.checks
-            .filter(check => ['source_unavailable', 'conflict'].includes(check.status))
-            .map(({facilityId, status}) => ({facilityId, status}));
-          console.log(JSON.stringify({date, checked: result.checks.length, reports: result.reports.length, issues}));
-          NODE
-          done

@@ -19,3 +19,22 @@ The existing workflow runs every twenty minutes and retries the original updater
 User decision on 16 November 2026 supersedes the earlier block: omit only the isolated `2` on page 4, `Μαιευτική`, first time column 08:00–14:30, in the 17 November original with SHA-256 `b1f3a687c6e1fcdd8f20de539ac95ca7d73c7ee4b209ad26637582954f75aac9`. This is an explicitly accepted source omission, not an official correction or an inferred hospital. Both independently implemented parsers bind the exception to the exact original hash and cell; any changed source or other numeric cell still fails. The original PDF remains unchanged. Main parsed data record `sourceExceptions`. All 109 remaining intervals must match independent extraction; usual freshness, completeness, identity, time and restriction checks remain in force.
 
 If the mutable raw GitHub URL serves expired metadata, readers fall back to the same repository's public Contents API. Both paths retain the original timestamp and strict expiry; Python pins one manifest per independent run. The restricted-network test accepts an explicitly blocked future source only while both required dates are independently extracted with zero direct Ministry requests; it does not turn the overall audit green.
+
+### Hospital websites
+
+The existing updater job reads the public hospital sources for yesterday through 14 days ahead in Europe/Athens. This step runs before the Ministry import and uses the same workflow schedule. It publishes its own `hospital-reports.json` on the `source-mirror` branch with the existing Actions repository token. Successful checks and technical failures can appear in the same file. Each observation keeps its original time and source URL. The publisher rejects timestamps older than 30 minutes, future timestamps outside clock tolerance, unknown source origins, and conflicting dates or shift boundaries.
+
+Run the collector and validator from this folder to check without writing to GitHub.
+
+```sh
+node hospital-reports.mjs --horizon
+node --test tests/hospital-reports-manifest.test.mjs
+```
+
+Rebuild the standalone collector from the adjacent `attica-duty` project after changing official source adapters.
+
+```sh
+./node_modules/.bin/esbuild scripts/check-hospital-reports.mjs --bundle --platform=node --format=esm --target=node22 --outfile=../ondutymap-recovery-20261116/hospital-reports.mjs
+```
+
+The same scheduled workflow independently checks hospital publications for the Athens date horizon. It publishes recent, source-attributed observations to `hospital-reports.json` on the existing `source-mirror` branch. This step runs before the Ministry fetch, including when that site is unreachable. Observations expire after 30 minutes and do not establish Ministry schedule status.
