@@ -89,7 +89,15 @@ def extract_pdf(path,date,directory):
    for table in page.find_tables():
     for row in table.rows:
      if row.cells[0]and norm(page.crop(row.cells[0]).extract_text()or'')=='ΚΛΙΝΙΚΕΣ':
-      xs=sorted(set(v for c in row.cells if c for v in[c[0],c[2]]));break
+      xs=sorted(set(v for c in row.cells if c for v in[c[0],c[2]]))
+      labels=[norm(page.crop(c).extract_text()or'')if c else '' for c in row.cells]
+      if 'ΠΑΡΑΤΗΡΗΣΕΙΣ'in labels:
+       ni=labels.index('ΠΑΡΑΤΗΡΗΣΕΙΣ')
+       if any(labels[ni+1:]):raise ValueError('Unexpected header after notes column')
+       # Some repeated headers split the notes cell with an empty trailing cell.
+       # Read that labelled column to its full physical edge, preserving all text.
+       xs=[x for x in xs if x<=row.cells[ni][0]]+[xs[-1]]
+      break
     if xs:break
    if xs is not None and layout is not None and len(xs)<len(layout['xs']):xs=layout['xs']
    if xs is None:

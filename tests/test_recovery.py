@@ -4,6 +4,19 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('checker',ROOT/'cloud-check.py')
 checker=importlib.util.module_from_spec(spec);spec.loader.exec_module(checker)
 class Recovery(unittest.TestCase):
+ def test_repeated_header_retains_full_psychiatry_note_and_all_138_records(self):
+  import hashlib
+  fixture=ROOT/'tests/fixtures/2026-11-30-original.pdf'
+  gold=json.loads((ROOT/'tests/fixtures/november30-independent-gold.json').read_text())
+  self.assertEqual(hashlib.sha256(fixture.read_bytes()).hexdigest(),gold['sourceSha256'])
+  rows,pages=checker.extract_pdf(fixture,gold['date'],json.loads((ROOT/'tests/fixtures/hospital-directory.json').read_text()))
+  fields=list(gold['entries'][0])
+  actual=[{k:(' '.join(e[k].split())if k=='note'else e[k])for k in fields}for e in rows]
+  self.assertEqual(pages,4);self.assertEqual(len(actual),138)
+  self.assertCountEqual(actual,gold['entries'])
+  psychiatry=[e for e in actual if e['specialty']=='Ψυχιατρική']
+  self.assertEqual(len(psychiatry),3)
+  self.assertTrue(all(e['note']=='Για εκούσια περιστατικά και εισαγγελικές εντολές.'for e in psychiatry))
  def test_approved_omission_is_scoped_to_exact_source_and_cell(self):
   args=['b1f3a687c6e1fcdd8f20de539ac95ca7d73c7ee4b209ad26637582954f75aac9','2026-11-17',4,'Μαιευτική',0,('08:00','14:30',False),'2']
   self.assertTrue(checker.approved_source_omission(*args))

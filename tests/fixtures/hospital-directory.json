@@ -1,0 +1,654 @@
+[
+  {
+    "id": "h0",
+    "name": "«Ευαγγελισμός» Γενικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "Ευαγγελισμός"
+    ],
+    "phone": "2132041000",
+    "address": "Υψηλάντου 45-47, Αθήνα 10675",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7477463,
+    "lat": 37.9778484,
+    "locationSource": "https://www.openstreetmap.org/way/132620005",
+    "locationName": "Γενικό Νοσοκομείο Αθηνών \"Ευαγγελισμός\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h1",
+    "name": "«Οφθαλμιατρείο Αθηνών» ",
+    "aliases": [
+      "Οφθαλμιατρείο Αθηνών",
+      "ΟΦΘΑΛΜΙΑΤΡΕΙΟ"
+    ],
+    "phone": "2132052700",
+    "address": "Ελ. Βενιζέλου 26, Αθήνα 10672",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7342052,
+    "lat": 37.979327,
+    "locationSource": "https://www.openstreetmap.org/way/223918720",
+    "locationName": "Οφθαλμιατρείο Αθηνών",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h2",
+    "name": "«Πολυκλινική» Γενικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "Πολυκλινική"
+    ],
+    "phone": "2132044000",
+    "address": "Πειραιώς 3, Αθήνα 10552",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h3",
+    "name": "«Αγία Ελένη - Σπηλιοπούλειο» Παθολογικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "Αγία Ελένη - Σπηλιοπούλειο"
+    ],
+    "phone": "2132023400",
+    "address": "Δ. Σούτσου 21, Αθήνα 11521",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7564714,
+    "lat": 37.9842558,
+    "locationSource": "https://www.openstreetmap.org/way/285774722",
+    "locationName": "Παθολογικό Νοσοκομείο Αθηνών - Σπηλιοπούλειο \"Η Αγία Ελένη\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h4",
+    "name": "«Παναγιώτης & Αγλαΐα Κυριακού» Γενικό Νοσοκομείο Παίδων Αθηνών",
+    "aliases": [
+      "Παναγιώτης & Αγλαΐα Κυριακού",
+      "ΑΓΛ. ΚΥΡΙΑΚΟΥ"
+    ],
+    "phone": "2132009000",
+    "address": "Θηβών & Λειβαδιάς, Γουδί, Αθήνα 11527",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7676551,
+    "lat": 37.9852712,
+    "locationSource": "https://www.openstreetmap.org/way/208617853",
+    "locationName": "Νοσοκομείο Παίδων \"Παναγιώτη & Αγλαϊας Κυριακού\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h5",
+    "name": "«Παίδων Αγία Σοφία» Νοσοκομείο Παίδων",
+    "aliases": [
+      "Παίδων Αγία Σοφία",
+      "ΑΓ. ΣΟΦΙΑ"
+    ],
+    "phone": "2132013000",
+    "address": "Παπαδιαμαντόπουλου & Θηβών, Γουδί, Αθήνα 11527",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7694847,
+    "lat": 37.9854752,
+    "locationSource": "https://www.openstreetmap.org/way/208617848",
+    "locationName": "Νοσοκομείο Παίδων \"Η Αγία Σοφία\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h6",
+    "name": "«Άγιος Σάββας» Γενικό Αντικαρκινικό Ογκολογικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "Άγιος Σάββας",
+      "ΑΓ. ΣΑΒΒΑΣ"
+    ],
+    "phone": "2106409000",
+    "address": "Λεωφ. Αλεξάνδρας 171, Αθήνα 11522",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7552777,
+    "lat": 37.9882246,
+    "locationSource": "https://www.openstreetmap.org/way/225859028",
+    "locationName": "Αντικαρκινικό - Ογκολογικό Νοσοκομείο Αθηνών \"Αγιος Σάββας\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h7",
+    "name": "«Ανδρέας Συγγρός» Νοσοκομείο Αφροδίσιων & Δερματικών Νόσων",
+    "aliases": [
+      "Ανδρέας Συγγρός",
+      "Α. ΣΥΓΓΡΟΣ"
+    ],
+    "phone": "2107265000",
+    "address": "Ίωνος Δραγούμη 5, Αθήνα 16121",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7523536,
+    "lat": 37.9734222,
+    "locationSource": "https://www.openstreetmap.org/way/132756187",
+    "locationName": "Νοσοκομείο Αφροδισίων & Δερματικών Νόσων «Ανδρέας Συγγρός»",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h8",
+    "name": "«Έλενα Βενιζέλου» Γενικό Νοσοκομείο Μαιευτήριο",
+    "aliases": [
+      "Έλενα Βενιζέλου",
+      "ΕΛ. ΒΕΝΙΖΕΛΟΥ"
+    ],
+    "phone": "2132051000",
+    "address": "Πλατεία Έλενας Βενιζέλου 2, Αθήνα 11521",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.755946,
+    "lat": 37.98486,
+    "locationSource": "https://www.openstreetmap.org/way/132777126",
+    "locationName": "Περιφερειακό Γενικό Νοσοκομείο - Μαιευτήριο \"Έλενα Βενιζέλου\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h9",
+    "name": "«Αλεξάνδρα» Γενικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "Αλεξάνδρα"
+    ],
+    "phone": "2132162000",
+    "address": "Βασ. Σοφίας 80, Αθήνα 11528",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.755388,
+    "lat": 37.9801296,
+    "locationSource": "https://www.openstreetmap.org/way/132748278",
+    "locationName": "Γενικό Νοσοκομείο Αθηνών \"Αλεξάνδρα\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h10",
+    "name": "«Η Ελπίς» Γενικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "Η Ελπίς",
+      "ΕΛΠΙΣ"
+    ],
+    "phone": "2132039000",
+    "address": "Δημητσάνας 7, Αθήνα 11522",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7554353,
+    "lat": 37.9902333,
+    "locationSource": "https://www.openstreetmap.org/way/140757110",
+    "locationName": "Γενικό Νοσοκομείο Αθηνών \"Η Ελπίς\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h11",
+    "name": "«Κοργιαλένειο-Μπενάκειο» Ελληνικός Ερυθρός Σταυρός - Γενικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "Κοργιαλένειο-Μπενάκειο",
+      "ΚΟΡΓ. ΜΠΕΝ. ΕΕΣ"
+    ],
+    "phone": "2132068000",
+    "address": "Αθανασάκη 2, Αθήνα 11526",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7692654,
+    "lat": 37.9920491,
+    "locationSource": "https://www.openstreetmap.org/relation/3419290",
+    "locationName": "Γενικό Νομαρχιακό Νοσοκομείο Αθηνών Κοργιαλένιο Μπενάκειο Ελληνικού Ερυθρού Σταυρού",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h12",
+    "name": "«Ιπποκράτειο» Γενικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "Ιπποκράτειο"
+    ],
+    "phone": "2132088000",
+    "address": "Βασ. Σοφίας 114, Αθήνα 11527",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7596966,
+    "lat": 37.9837255,
+    "locationSource": "https://www.openstreetmap.org/way/132795203",
+    "locationName": "Γενικό Νοσοκομείο Αθηνών \"Ιπποκράτειο\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h13",
+    "name": "«Λαϊκό» Γενικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "Λαϊκό"
+    ],
+    "phone": "2132060800",
+    "address": "Αγίου Θωμά 17, Αθήνα 11527",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7651786,
+    "lat": 37.9840795,
+    "locationSource": "https://www.openstreetmap.org/way/169296315",
+    "locationName": "Γενικό Νοσοκομείο Αθηνών \"Λαϊκό\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h14",
+    "name": "«Παμμακάριστος» Νοσοκομείο Θείας Πρόνοιας",
+    "aliases": [
+      "Παμμακάριστος",
+      "ΠΑΜΜΑΚΑΡΙΣΤΟ"
+    ],
+    "phone": "2132042100",
+    "address": "Ιακωβάτων 43, Κάτω Πατήσια 11144",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "checkedOn": "2026-10-28",
+    "lon": 23.7315814,
+    "lat": 38.0142499,
+    "locationSource": "https://www.openstreetmap.org/way/505569755",
+    "locationName": "Παμμακάριστος",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h15",
+    "name": "«Γ. Γεννηματάς» Γενικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "Γ. Γεννηματάς"
+    ],
+    "phone": "2132032000",
+    "address": "Λεωφ. Μεσογείων 154, Αθήνα 11527",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7836872,
+    "lat": 37.996833,
+    "locationSource": "https://www.openstreetmap.org/way/208978514",
+    "locationName": "Γενικό Νοσοκομείο Αθηνών \"Γιώργος Γεννηματάς\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h16",
+    "name": "«ΚΑΤ» Κέντρο Αποκατάστασης Τραυματιών - Γενικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "ΚΑΤ"
+    ],
+    "phone": "2132086000",
+    "address": "Νίκης 2, Κηφισιά 14561",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.8074966,
+    "lat": 38.0659236,
+    "locationSource": "https://www.openstreetmap.org/way/286715157",
+    "locationName": "Γενικό Νοσοκομείο Αττικής \"ΚΑΤ\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h17",
+    "name": "«ΕΚΑ» Εθνικό Κέντρο Αποκατάστασης",
+    "aliases": [
+      "ΕΚΑ"
+    ],
+    "phone": "2132015109",
+    "address": "Σπύρου Θεολόγου 1 & Λεωφ. Φυλής (8η στάση), Ίλιον 13122",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h18",
+    "name": "«Σισμανόγλειο» Γενικό Νοσοκομείο Αθηνών",
+    "aliases": [
+      "Σισμανόγλειο"
+    ],
+    "phone": "2132058001",
+    "address": "Σισμανογλείου 1, Μαρούσι 15126",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.8285244,
+    "lat": 38.0459015,
+    "locationSource": "https://www.openstreetmap.org/way/84752649",
+    "locationName": "Σισμανόγλειο Γενικό Νοσοκομείο",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h19",
+    "name": "«Αμαλία Φλέμιγκ» Γενικό Νοσοκομείο Αττικής",
+    "aliases": [
+      "Αμαλία Φλέμιγκ"
+    ],
+    "phone": "2132003200",
+    "address": "25ης Μαρτίου 14, Μελίσσια 15127",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.8351901,
+    "lat": 38.0544342,
+    "locationSource": "https://www.openstreetmap.org/way/442035264",
+    "locationName": "Αμαλία Φλέμιγκ",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h20",
+    "name": "«Σωτηρία» Γενικό Νοσοκομείο Νοσημάτων Θώρακος Αθηνών",
+    "aliases": [
+      "Σωτηρία"
+    ],
+    "phone": "2107778611",
+    "address": "Μεσογείων 152, Αθήνα 11527",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "checkedOn": "2026-10-28",
+    "lon": 23.7833316,
+    "lat": 37.9938011,
+    "locationSource": "https://www.openstreetmap.org/way/316732250",
+    "locationName": "Γενικό Νοσοκομείο Νοσημάτων Θώρακος \"Η Σωτηρία\"",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h21",
+    "name": "«Κωνσταντοπούλειο» Γενικό Νοσοκομείο Νέας Ιωνίας",
+    "aliases": [
+      "Κωνσταντοπούλειο",
+      "ΚΩΝ/ΠΟΥΛΕΙΟ"
+    ],
+    "phone": "2132057000",
+    "address": "Θεόδωρου Κωνσταντόπουλου 3-5, Νέα Ιωνία 14233",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7580006,
+    "lat": 38.037893,
+    "locationSource": "https://www.openstreetmap.org/way/209859488",
+    "locationName": "Κωνσταντοπούλειο Συγκρότημα - Γενικό Νοσοκομείο Νέας Ιωνίας «Η Αγία Όλγα»",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h22",
+    "name": "«Άγιοι Ανάργυροι» Γενικό Ογκολογικό Νοσοκομείο Κηφισιάς",
+    "aliases": [
+      "Άγιοι Ανάργυροι",
+      "ΑΓ. ΑΝΑΡΓΥΡΟΙ"
+    ],
+    "phone": "2103501500",
+    "address": "Νουφάρων & Τιμίου Σταυρού 14 , Κηφισιά 14564",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "lon": 23.7707753,
+    "lat": 38.0796814,
+    "locationSource": "https://www.openstreetmap.org/way/238968359",
+    "locationName": "Νομαρχιακό Γενικό Ογκολογικό Νοσοκομείο Κηφισιάς, Άγιοι Ανάργυροι",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "h23",
+    "name": "«Παίδων Πεντέλης» Γενικό Νοσοκομείο Παίδων",
+    "aliases": [
+      "Παίδων Πεντέλης",
+      "ΠΕΝΤΕΛΗΣ"
+    ],
+    "phone": "2132052200",
+    "address": "Ιπποκράτους 8, Παλαιά Πεντέλη 15236",
+    "source": "https://www.1dype.gov.gr/εσυ/νοσοκομεία/",
+    "kind": "hospital",
+    "checkedOn": "2026-10-28",
+    "lon": 23.8750648,
+    "lat": 38.0502824,
+    "locationSource": "https://www.openstreetmap.org/way/387594143",
+    "locationName": "Παίδων Πεντέλης",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "tzaneio",
+    "name": "Τζάνειο",
+    "aliases": [
+      "ΤΖΑΝΕΙΟ"
+    ],
+    "phone": "2104592000",
+    "address": "Ζαννή & Αφεντούλη, Πειραιάς",
+    "source": "https://www.2dype.gov.gr/dimosia-nosokomeia/",
+    "kind": "hospital",
+    "lon": 23.6459012,
+    "lat": 37.9341685,
+    "locationSource": "https://www.openstreetmap.org/way/159957343",
+    "locationName": "Τζάνειο Γενικό Νοσοκομείο Πειραιά",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "metaxa",
+    "name": "Μεταξά",
+    "aliases": [
+      "ΜΕΤΑΞΑ"
+    ],
+    "phone": "2132079100",
+    "address": "Μπόταση 51, Πειραιάς",
+    "source": "https://www.2dype.gov.gr/dimosia-nosokomeia/",
+    "kind": "hospital",
+    "lon": 23.6439636,
+    "lat": 37.9296076,
+    "locationSource": "https://www.openstreetmap.org/way/205119137",
+    "locationName": "Γενικό Αντικαρκινικό Νοσοκομείο Πειραιά Μεταξά",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "asklepieio",
+    "name": "Ασκληπιείο Βούλας",
+    "aliases": [
+      "ΑΣΚΛΗΠΙΕΙΟ"
+    ],
+    "phone": "2132163000",
+    "address": "Βασιλέως Παύλου 1, Βούλα",
+    "source": "https://www.2dype.gov.gr/dimosia-nosokomeia/",
+    "kind": "hospital",
+    "lon": 23.7525512,
+    "lat": 37.8496597,
+    "locationSource": "https://www.openstreetmap.org/node/7498860457",
+    "locationName": "Ασκληπιείο Βούλας",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "dafni",
+    "name": "Δαφνί",
+    "aliases": [
+      "ΔΑΦΝΙ"
+    ],
+    "phone": "2132054000",
+    "address": "Λεωφόρος Αθηνών 374, Χαϊδάρι",
+    "source": "https://www.2dype.gov.gr/dimosia-nosokomeia/",
+    "kind": "hospital",
+    "checkedOn": "2026-10-28",
+    "lat": 38.0131788,
+    "lon": 23.6408178,
+    "locationSource": "https://www.psyhat.gr/",
+    "locationName": "Λεωφ. Αθηνών 374",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "dromokaiteio",
+    "name": "Δρομοκαΐτειο",
+    "aliases": [
+      "ΔΡΟΜΟΚΑΪΤΕΙΟ"
+    ],
+    "phone": "2132046100",
+    "address": "Ιερά Οδός 343, Χαϊδάρι 12461",
+    "source": "https://dromokaiteio.gov.gr/",
+    "kind": "hospital",
+    "checkedOn": "2026-10-28",
+    "lon": 23.6626908,
+    "lat": 38.0002412,
+    "locationSource": "https://www.openstreetmap.org/node/1008013053",
+    "locationName": "Δρομοκαΐτειο",
+    "previousDirectoryPhone": "2132046101",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "thriasio",
+    "name": "Θριάσιο",
+    "aliases": [
+      "ΘΡΙΑΣΙΟ"
+    ],
+    "phone": "2132028000",
+    "address": "Λεωφόρος Γ. Γεννηματά, Μαγούλα",
+    "source": "https://www.2dype.gov.gr/dimosia-nosokomeia/",
+    "kind": "hospital",
+    "lon": 23.5325615,
+    "lat": 38.0716664,
+    "locationSource": "https://www.openstreetmap.org/way/148221730",
+    "locationName": "Γενικό Νοσοκομείο Ελευσίνας «Θριάσιο»",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "nikaia",
+    "name": "Νίκαιας Άγιος Παντελεήμων",
+    "aliases": [
+      "ΑΓ. ΠΑΝΤΕΛΕΗΜΩΝ"
+    ],
+    "phone": "2132077000",
+    "address": "Δ. Μαντούβαλου 3, Νίκαια",
+    "source": "https://www.2dype.gov.gr/dimosia-nosokomeia/",
+    "kind": "hospital",
+    "lon": 23.6625165,
+    "lat": 37.9721824,
+    "locationSource": "https://www.openstreetmap.org/way/33650893",
+    "locationName": "Γενικό Νοσοκομείο Νίκαιας \"Αγ. Παντελεήμων\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "attikon",
+    "name": "Αττικόν",
+    "aliases": [
+      "ΑΤΤΙΚΟΝ"
+    ],
+    "phone": "2105831000",
+    "address": "Ρίμινι 1, Χαϊδάρι",
+    "source": "https://www.2dype.gov.gr/dimosia-nosokomeia/",
+    "kind": "hospital",
+    "lon": 23.6665494,
+    "lat": 38.0171128,
+    "locationSource": "https://www.openstreetmap.org/way/306701923",
+    "locationName": "Πανεπιστημιακό Γενικό Νοσοκομείο \"Αττικόν\"",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "aretaieio",
+    "name": "Αρεταίειο",
+    "aliases": [
+      "ΑΡΕΤΑΙΕΙΟ"
+    ],
+    "phone": "2107286000",
+    "address": "Βασιλίσσης Σοφίας 76, Αθήνα 11528",
+    "source": "https://aretaieio.uoa.gr/epikoinwnia_prosbash",
+    "kind": "hospital",
+    "lon": 23.754803,
+    "lat": 37.9795196,
+    "locationSource": "https://www.openstreetmap.org/way/132748295",
+    "locationName": "Αρεταίειο Νοσοκομείο",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "aiginiteio",
+    "name": "Αιγινήτειο",
+    "aliases": [
+      "ΑΙΓΙΝΗΤΕΙΟ",
+      "ΑΙΓΗΝΙΤΕΙΟ"
+    ],
+    "phone": "2107289400",
+    "address": "Βασ. Σοφίας 72-74, Αθήνα 11528",
+    "source": "https://eginitio.uoa.gr/dieythynsi",
+    "kind": "hospital",
+    "lon": 23.7540331,
+    "lat": 37.9790694,
+    "locationSource": "https://www.openstreetmap.org/way/286296118",
+    "locationName": "Αιγινήτειο Νοσοκομείο",
+    "checkedOn": "2026-11-08",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "ky-alexandra",
+    "name": "Κέντρο Υγείας Αλεξάνδρας",
+    "aliases": [
+      "ΑΛΕΞΑΝΔΡΑΣ"
+    ],
+    "phone": "2106479799",
+    "address": "Λεωφ. Αλεξάνδρας 119, Αθήνα 11475",
+    "source": "https://www.1dype.gov.gr/πεδυ/",
+    "kind": "health_center",
+    "lon": 23.7513051,
+    "lat": 37.9888006,
+    "locationSource": "https://www.openstreetmap.org/way/388440727",
+    "locationName": "Κέντρο Υγείας Αλεξάνδρας",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "ky-lavrio",
+    "name": "Κέντρο Υγείας Λαυρίου",
+    "aliases": [
+      "ΛΑΥΡΙΟΥ"
+    ],
+    "phone": "2292320300",
+    "address": "Ιατρού Ιακώβου Διαμαντόπουλου, Λαύριο 19500",
+    "source": "https://www.1dype.gov.gr/πεδυ/",
+    "kind": "health_center",
+    "lon": 24.0513143,
+    "lat": 37.7150032,
+    "locationSource": "https://www.openstreetmap.org/way/570031290",
+    "locationName": "Κέντρο Υγείας Λαυρίου",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "ky-marousi",
+    "name": "Κέντρο Υγείας Αμαρουσίου",
+    "aliases": [
+      "ΑΜΑΡΟΥΣΙΟΥ"
+    ],
+    "phone": "2108021314",
+    "address": "Χατζηαντωνίου 15, Μαρούσι 15124",
+    "source": "https://www.1dype.gov.gr/πεδυ/",
+    "kind": "health_center",
+    "lon": 23.8060562,
+    "lat": 38.053578,
+    "locationSource": "https://www.openstreetmap.org/way/223298023",
+    "locationName": "Κέντρο Υγείας Αμαρουσίου",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  },
+  {
+    "id": "ky-kallithea",
+    "name": "Κέντρο Υγείας Καλλιθέας",
+    "aliases": [
+      "ΚΑΛΛΙΘΕΑΣ"
+    ],
+    "phone": "2109574166",
+    "address": "Δαβάκη 11 & Σωκράτους, Καλλιθέα 17672",
+    "source": "https://www.1dype.gov.gr/πεδυ/",
+    "kind": "health_center",
+    "lon": 23.7068029,
+    "lat": 37.9512136,
+    "locationSource": "https://www.openstreetmap.org/way/360441510",
+    "locationName": "Κέντρο Υγείας Καλλιθέας",
+    "checkedOn": "2026-10-28",
+    "phoneVerification": "official_publication"
+  }
+]
