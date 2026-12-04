@@ -63,7 +63,7 @@ jobs:
         env:
           UPDATER_TOKEN: ${{ secrets.UPDATER_TOKEN }}
         run: |
-          node -e 'if (!process.env.UPDATER_TOKEN) process.exit(1); process.stdout.write(JSON.stringify({serviceToken:process.env.UPDATER_TOKEN}))' | python cloud-check.py --site https://ondutymap.ioanniskotidism.workers.dev --full-horizon-if-supported --output /tmp/ondutymap-audit.json --manifest-output /tmp/ondutymap-source-manifest.json --submit
+          node -e 'if (!process.env.UPDATER_TOKEN) process.exit(1); process.stdout.write(JSON.stringify({serviceToken:process.env.UPDATER_TOKEN}))' | python cloud-check.py --site https://ondutymap.ioanniskotidism.workers.dev --full-horizon-if-supported --manifest-horizon --output /tmp/ondutymap-audit.json --manifest-output /tmp/ondutymap-source-manifest.json --submit
       - name: Publish verified dates even when a future source needs review
         if: ${{ !cancelled() && !inputs.hospitals_only }}
         env:

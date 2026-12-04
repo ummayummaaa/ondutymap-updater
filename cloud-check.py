@@ -221,18 +221,25 @@ def source_documents(index):
  return documents
 
 def collect(site,full_horizon=False,full_horizon_if_supported=False):
+ report,_=collect_for_audit(site,full_horizon,full_horizon_if_supported)
+ return report
+
+def collect_for_audit(site,full_horizon=False,full_horizon_if_supported=False,manifest_horizon=False):
  global SOURCE_MIRROR_ALLOWED,SOURCE_OBSERVED_AT,SOURCE_MANIFEST_CACHE
  site=site.rstrip('/');origin=urllib.parse.urlparse(site)
  if origin.scheme!='https' or origin.hostname not in {'attica-duty-hospitals.ioanniskotidism.chatgpt.site','ondutymap.gr','www.ondutymap.gr','ondutymap.ioanniskotidism.workers.dev'} or origin.port or origin.username or origin.password or origin.path or origin.query or origin.fragment:raise ValueError('Unexpected Site origin')
  SOURCE_MIRROR_ALLOWED=origin.hostname=='attica-duty-hospitals.ioanniskotidism.chatgpt.site';SOURCE_OBSERVED_AT=None;SOURCE_MANIFEST_CACHE=None
  config=json.loads(fetch_bytes(site+'/api/config'));directory=config['directory']
  full_horizon=full_horizon or (full_horizon_if_supported and config.get('hospitalAuditHorizon') is True)
- today=datetime.datetime.now(ZoneInfo('Europe/Athens')).date();dates=[(today+datetime.timedelta(days=n)).isoformat()for n in [-1,0,1]]
- report={'runId':str(uuid.uuid4()),'startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'method':'independent-pdfplumber-v1','days':[],'issues':[],'sources':[],'sourceProbes':[]}
+ legacy_aliases=({hospital['id']:{norm(alias) for alias in hospital['aliases']} for hospital in directory}
+                 if manifest_horizon and not full_horizon else None)
+ started=datetime.datetime.now(datetime.timezone.utc)
+ today=started.astimezone(ZoneInfo('Europe/Athens')).date();dates=[(today+datetime.timedelta(days=n)).isoformat()for n in [-1,0,1]]
+ report={'runId':str(uuid.uuid4()),'startedAt':started.isoformat(),'method':'independent-pdfplumber-v1','days':[],'issues':[],'sources':[],'sourceProbes':[]}
  try:documents=source_documents(fetch_bytes(SOURCE))
- except Exception as exc:report['issues'].append('Official publication index unavailable: '+type(exc).__name__+' '+str(exc)[:160]);return report
+ except Exception as exc:report['issues'].append('Official publication index unavailable: '+type(exc).__name__+' '+str(exc)[:160]);return report,legacy_aliases
  source_checked_at=(SOURCE_OBSERVED_AT or datetime.datetime.now(datetime.timezone.utc)).isoformat()
- if full_horizon:
+ if full_horizon or manifest_horizon:
   if SOURCE_MIRROR_ALLOWED:raise ValueError('Full horizon requires direct official sources')
   horizon=(today+datetime.timedelta(days=14)).isoformat()
   dates=sorted(set(dates[:2])|{date for date in documents if dates[0]<=date<=horizon})
@@ -270,7 +277,72 @@ def collect(site,full_horizon=False,full_horizon_if_supported=False):
    try:json.loads(fetch_bytes(site+'/api/data?date='+date))
    except Exception:report['issues'].append('Site data request failed: '+date)
  report['sourceCheckedAt']=(SOURCE_OBSERVED_AT.isoformat()if SOURCE_OBSERVED_AT else source_checked_at)
- return report
+ return report,legacy_aliases
+
+def near_date_audit(report):
+ # Keep the legacy protected endpoint's existing yesterday/today/tomorrow scope.
+ today=datetime.datetime.fromisoformat(report['startedAt']).astimezone(ZoneInfo('Europe/Athens')).date()
+ tomorrow=(today+datetime.timedelta(days=1)).isoformat()
+ farther=[probe for probe in report['sourceProbes'] if probe['date']>tomorrow]
+ farther_dates={probe['date'] for probe in farther}
+ near_report={**report}
+ for name in ('days','sources','sourceProbes'):
+  near_report[name]=[item for item in report[name] if item['date'] not in farther_dates]
+ near_report['issues']=[issue for issue in report['issues'] if issue.partition(':')[0] not in farther_dates]
+ return near_report,farther
+
+def audit_record(entry,aliases):
+ def clean(value):return re.sub(r'[\s\ufeff]+',' ',value).strip()
+ facility_id=entry['facilityId']
+ restrictions=entry.get('restrictions')
+ if restrictions is None:
+  restrictions=[text for text in re.findall(r'\(([^)]*)\)',entry.get('raw') or '')
+                if not re.search(r'[0-9]{1,2}:[0-9]{2}',text)]
+ normalized=tuple(sorted(clean(text) for text in restrictions if norm(text) not in aliases.get(facility_id,())))
+ return facility_id,entry['specialty'],entry['start'],entry['end'],clean(entry.get('note') or ''),normalized
+
+def compare_public_future(site,independent,aliases):
+ date=independent['date']
+ payload=json.loads(fetch_bytes(site+'/api/data?'+urllib.parse.urlencode({'date':date})))
+ days=[day for day in payload['days'] if day['date']==date]
+ if payload['date']!=date or len(days)!=1 or not (saved:=days[0].get('data')) or not saved.get('entries'):
+  return ['site_day_missing']
+ issues=[]
+ if independent['sourceHash']!=saved['hash']:issues.append('source_hash_mismatch')
+ if independent['pagesReviewed']!=saved['pages']:issues.append('page_count_mismatch')
+ source=saved['source']
+ if saved.get('date')!=date or source.get('date')!=date:issues.append('site_date_mismatch')
+ if (source['url'],source['revision'])!=(independent['sourceUrl'],independent['sourceRevision']):
+  issues.append('source_revision_mismatch')
+ check=days[0].get('check') or {}
+ try:
+  last=datetime.datetime.fromisoformat((check.get('lastSuccessfulAt') or check['checkedAt']).replace('Z','+00:00'))
+  age=(datetime.datetime.now(datetime.timezone.utc)-last).total_seconds()
+ except (KeyError,AttributeError,TypeError,ValueError):age=float('inf')
+ if check.get('ok') is not True or not -60<=age<10800:issues.append('source_check_failed_or_stale')
+ candidate=collections.Counter(audit_record(entry,aliases) for entry in saved['entries'])
+ original=collections.Counter(audit_record(entry,aliases) for entry in independent['entries'])
+ if candidate!=original:issues.append('record_mismatch')
+ if not issues:
+  params=urllib.parse.urlencode({'date':date,'hash':independent['sourceHash']})
+  archived_pdf=fetch_bytes(site+'/api/pdf?'+params)
+  if not archived_pdf.startswith(b'%PDF-') or hashlib.sha256(archived_pdf).hexdigest()!=independent['sourceHash']:
+   issues.append('archived_pdf_hash_mismatch')
+ return issues
+
+def compare_future_days(site,report,probes,aliases):
+ independent={day['date']:day for day in report['days']}
+ results=[]
+ for probe in probes:
+  date=probe['date']
+  day=independent.get(date)
+  try:issues=compare_public_future(site,day,aliases) if day else [probe['status']]
+  except (OSError,ValueError,TypeError,KeyError) as exc:
+   print('Public candidate read failed for '+date+': '+type(exc).__name__,file=sys.stderr)
+   issues=['site_comparison_unavailable']
+  results.append({'date':date,'entries':len(day['entries']) if day else 0,'issues':issues,
+                  'verifiedAt':None if issues else probe['observedAt']})
+ return results
 
 def verified_manifest(report,result):
  if SOURCE_MIRROR_ALLOWED:raise ValueError('A mirrored run cannot republish source evidence')
@@ -302,8 +374,12 @@ def verified_manifest(report,result):
 
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--site',default='https://attica-duty-hospitals.ioanniskotidism.chatgpt.site');parser.add_argument('--output',default='cloud-audit-report.json');parser.add_argument('--manifest-output');parser.add_argument('--submit',action='store_true')
- horizon=parser.add_mutually_exclusive_group();horizon.add_argument('--full-horizon',action='store_true');horizon.add_argument('--full-horizon-if-supported',action='store_true');args=parser.parse_args()
- report=collect(args.site,args.full_horizon,args.full_horizon_if_supported);pathlib.Path(args.output).write_text(json.dumps(report,ensure_ascii=False))
+ horizon=parser.add_mutually_exclusive_group();horizon.add_argument('--full-horizon',action='store_true');horizon.add_argument('--full-horizon-if-supported',action='store_true')
+ parser.add_argument('--manifest-horizon',action='store_true',help='Also verify and publish farther dates when the protected audit supports only three dates')
+ args=parser.parse_args()
+ if args.manifest_horizon and not (args.submit and args.manifest_output):parser.error('--manifest-horizon requires --submit and --manifest-output')
+ report,legacy_aliases=collect_for_audit(args.site,args.full_horizon,args.full_horizon_if_supported,args.manifest_horizon)
+ pathlib.Path(args.output).write_text(json.dumps(report,ensure_ascii=False))
  print(json.dumps({'report':args.output,'runId':report['runId'],'days':[{'date':d['date'],'entries':len(d['entries'])}for d in report['days']],'issues':report['issues']},ensure_ascii=False))
  if args.submit:
   # Supply supported fresh Sites service access on stdin only; never in argv/files/output.
@@ -313,10 +389,16 @@ def main():
   else:token=json.load(sys.stdin)['serviceToken']
   headers={'Content-Type':'application/json','User-Agent':'AtticaDutyIndependentAudit/1.0','X-Attica-Update-Token':token}
   if urllib.parse.urlparse(args.site).hostname.endswith('.chatgpt.site'):headers['OAI-Sites-Authorization']='Bearer '+token
-  req=urllib.request.Request(args.site.rstrip('/')+'/api/cloud-audit',data=json.dumps(report).encode(),headers=headers)
+  submitted,farther=(near_date_audit(report) if legacy_aliases is not None else (report,[]))
+  req=urllib.request.Request(args.site.rstrip('/')+'/api/cloud-audit',data=json.dumps(submitted).encode(),headers=headers)
   try:
    with urllib.request.build_opener(NoRedirect).open(req,timeout=35)as response:result=json.load(response)
    print(json.dumps(result,ensure_ascii=False))
+   if farther:
+    additional=compare_future_days(args.site.rstrip('/'),report,farther,legacy_aliases)
+    passed=all(not day['issues'] for day in additional)
+    print(json.dumps({'scope':'additional-public-hospital-dates','passed':passed,'days':additional},ensure_ascii=False))
+    result={**result,'passed':result.get('passed') is True and passed,'days':result['days']+additional}
    if args.manifest_output:
     try:
      manifest=verified_manifest(report,result)

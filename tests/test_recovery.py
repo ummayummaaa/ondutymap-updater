@@ -1,4 +1,4 @@
-import importlib.util,json,pathlib,unittest
+import copy,datetime,hashlib,importlib.util,json,pathlib,unittest
 from unittest.mock import patch
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('checker',ROOT/'cloud-check.py')
@@ -87,5 +87,72 @@ class Recovery(unittest.TestCase):
     return b'{}'
    with patch.object(checker,'fetch_bytes',side_effect=fetch):report=checker.collect(site,full_horizon_if_supported=True)
    self.assertEqual([p['date']for p in report['sourceProbes']],[today.isoformat(),future.isoformat()] if supported else [today.isoformat()])
+
+ def test_legacy_manifest_collects_future_but_preserves_the_near_audit(self):
+  site='https://ondutymap.ioanniskotidism.workers.dev'
+  today=datetime.datetime.now(checker.ZoneInfo('Europe/Athens')).date()
+  near,future=(today+datetime.timedelta(days=n) for n in (1,3))
+  index=''.join(f'<a href="?fdl={source_id}">{date.day} {checker.MONTHS[date.month-1]} {date.year}.pdf</a>'
+                for source_id,date in enumerate((near,future),1)).encode()
+  def fetch(url):
+   if url==site+'/api/config':return b'{"directory":[]}'
+   if url==checker.SOURCE:return index
+   if url.startswith(checker.SOURCE+'?fdl='):raise OSError('Unavailable fixture')
+   return b'{}'
+  with patch.object(checker,'fetch_bytes',side_effect=fetch):
+   report,aliases=checker.collect_for_audit(site,full_horizon_if_supported=True,manifest_horizon=True)
+  submitted,farther=checker.near_date_audit(report)
+  self.assertEqual(aliases,{})
+  self.assertEqual([p['date'] for p in submitted['sourceProbes']],[near.isoformat()])
+  self.assertEqual([p['date'] for p in farther],[future.isoformat()])
+  self.assertFalse(any(issue.startswith(future.isoformat()) for issue in submitted['issues']))
+  self.assertTrue(any(issue.startswith(future.isoformat()) for issue in report['issues']))
+  with patch.object(checker,'fetch_bytes') as read:
+   result=checker.compare_future_days(site,report,farther,aliases)
+   read.assert_not_called()
+  self.assertEqual(result[0]['issues'],['source_download_error'])
+
+ def test_future_candidate_requires_exact_multisets_metadata_and_archived_pdf(self):
+  site='https://ondutymap.ioanniskotidism.workers.dev'
+  date='2026-12-06'
+  pdf=b'%PDF-fixture'
+  source_hash=hashlib.sha256(pdf).hexdigest()
+  timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
+  row={'facilityId':'kath','specialty':'Cardiology','start':'2026-12-06T08:00:00.000Z',
+       'end':'2026-12-06T20:00:00.000Z','note':'for referred cases','restrictions':['only scheduled']}
+  source_url=checker.SOURCE+'?fdl=32195'
+  original={'date':date,'sourceHash':source_hash,'pagesReviewed':4,'sourceUrl':source_url,
+            'sourceRevision':0,'entries':[row,row]}
+  candidate={**row,'note':'for\n referred cases',
+             'raw':'Γ.Ν. (ΚΑΤ) (08:00 έως 20:00) (only scheduled)'}
+  del candidate['restrictions']
+  payload={'date':date,'days':[{'date':date,'check':{'ok':True,'lastSuccessfulAt':timestamp},
+          'data':{'date':date,'hash':source_hash,'pages':4,'entries':[candidate,candidate],
+                  'source':{'date':date,'url':source_url,'revision':0}}}]}
+  def compare(saved,archived=pdf):
+   def fetch(url):
+    if '/api/data?' in url:return json.dumps(saved).encode()
+    self.assertTrue(url.endswith('date='+date+'&hash='+source_hash))
+    return archived
+   with patch.object(checker,'fetch_bytes',side_effect=fetch):
+    return checker.compare_public_future(site,original,{'kath':{checker.norm('ΚΑΤ')}})
+  self.assertEqual(compare(payload),[])
+  self.assertEqual(compare(payload,pdf+b'wrong'),['archived_pdf_hash_mismatch'])
+  changed=copy.deepcopy(payload)
+  changed['days'][0]['data']['entries'].pop()
+  self.assertEqual(compare(changed),['record_mismatch'])
+  for field,value in [('specialty','Pediatrics'),('end','2026-12-06T19:00:00.000Z'),
+                      ('note','ordinary intake'),('raw','(different restriction)')]:
+   changed=copy.deepcopy(payload)
+   changed['days'][0]['data']['entries'][0][field]=value
+   self.assertEqual(compare(changed),['record_mismatch'])
+  changed=copy.deepcopy(payload)
+  changed['days'][0]['data']['pages']=3
+  changed['days'][0]['data']['hash']='b'*64
+  changed['days'][0]['data']['source']['date']='2026-12-07'
+  changed['days'][0]['data']['source']['revision']=1
+  changed['days'][0]['check']['lastSuccessfulAt']='2026-11-30T12:00:00+00:00'
+  self.assertEqual(compare(changed),['source_hash_mismatch','page_count_mismatch','site_date_mismatch',
+                                    'source_revision_mismatch','source_check_failed_or_stale'])
 
 if __name__=='__main__':unittest.main()
