@@ -75,3 +75,7 @@ jobs:
             echo 'No fresh independently verified required dates; retaining prior evidence without renewing its timestamp.'
             exit 1
           fi
+      - name: Refresh pharmacies and verify the permanent directory
+        if: ${{ !cancelled() && !inputs.hospitals_only }}
+        timeout-minutes: 3
+        run: python sync-pharmacy-directory.py
