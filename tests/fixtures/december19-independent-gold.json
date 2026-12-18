@@ -1,0 +1,509 @@
+{
+  "date": "2026-12-19",
+  "sourceUrl": "https://www.moh.gov.gr/articles/citizen/efhmeries-nosokomeiwn/68-efhmeries-nosokomeiwn-attikhs?fdl=32242",
+  "sourceLabel": "ΣΑΒΒΑΤΟ 19 ΔΕΚΕΜΒΡΙΟΥ 2026.pdf Μέγεθος: 536 KB",
+  "sourceRevision": 0,
+  "sourceId": "32242",
+  "sourceHash": "73d377856d0a2304d1029fb953ce9aea1bfc17a9b665a21a54a06393ae1cc10f",
+  "pagesReviewed": 4,
+  "entries": [
+    {
+      "facilityId": "h15",
+      "specialty": "Παθολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h9",
+      "specialty": "Παθολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h20",
+      "specialty": "Παθολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Παθολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": [
+        "ΚΑΙ ΔΙΑΒΗΤΟΛΟΓΙΚΟ"
+      ]
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Καρδιολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h9",
+      "specialty": "Καρδιολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h20",
+      "specialty": "Καρδιολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Καρδιολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Χειρουργική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h20",
+      "specialty": "Χειρουργική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Χειρουργική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Αγγειοχειρουργική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Αιματολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h9",
+      "specialty": "Αιματολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Γαστρεντερολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h9",
+      "specialty": "Γαστρεντερολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Γαστρεντερολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Γναθοχειρουργική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h7",
+      "specialty": "Δερματολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Ενδοκρινολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h9",
+      "specialty": "Ενδοκρινολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h20",
+      "specialty": "Θωρακοχειρουργική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "metaxa",
+      "specialty": "Θωρακοχειρουργική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Νευρολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Νευρολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Νευροχειρουργική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Νευροχειρουργική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Νεφρολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Νεφρολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "metaxa",
+      "specialty": "Ογκολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h6",
+      "specialty": "Ογκολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-19T13:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h22",
+      "specialty": "Ογκολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-19T13:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h9",
+      "specialty": "Οδοντιατρική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Οδοντιατρική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Ορθοπεδική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h16",
+      "specialty": "Ορθοπεδική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "asklepieio",
+      "specialty": "Ορθοπεδική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-19T19:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Ορθοπεδική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h16",
+      "specialty": "Κλινική Χεριού-Μικροχειρουργική Άνω Άκρου",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Ουρολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Ουρολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Οφθαλμολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h1",
+      "specialty": "Οφθαλμολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-19T12:30:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Οφθαλμολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h20",
+      "specialty": "Πνευμονολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Πλαστ. Χειρουργική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Ρευματολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "dafni",
+      "specialty": "Ψυχιατρική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "Για εκούσια περιστατικά και εισαγγελικές εντολές.",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h20",
+      "specialty": "Ω.Ρ.Λ.",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h15",
+      "specialty": "Ω.Ρ.Λ.",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Ω.Ρ.Λ.",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h9",
+      "specialty": "Γυναικολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Γυναικολογική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h9",
+      "specialty": "Μαιευτική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h8",
+      "specialty": "Μαιευτική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Μαιευτική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h4",
+      "specialty": "Παιδιατρική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Παιδιατρική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "h4",
+      "specialty": "Παιδοψυχιατρική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "tzaneio",
+      "specialty": "Παιδοψυχιατρική",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "ky-alexandra",
+      "specialty": "Κέντρο Υγείας",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    },
+    {
+      "facilityId": "ky-lavrio",
+      "specialty": "Κέντρο Υγείας",
+      "start": "2026-12-19T06:00:00.000Z",
+      "end": "2026-12-20T06:00:00.000Z",
+      "note": "",
+      "restrictions": []
+    }
+  ]
+}
