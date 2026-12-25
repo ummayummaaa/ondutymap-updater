@@ -1,62 +1,71 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T15:49:04.100Z",
+  "generatedAt": "2026-12-25T21:07:07.397Z",
   "timeZone": "Europe/Athens",
   "results": [
     {
       "date": "2026-12-24",
-      "reports": [],
+      "reports": [
+        {
+          "date": "2026-12-24",
+          "facilityId": "h0",
+          "scope": "general",
+          "sourceUrl": "https://evaggelismos-hosp.gr/wp-content/uploads/files/efimeries/efimeries_2026.pdf",
+          "checkedAt": "2026-12-25T21:07:05.545Z",
+          "basis": "annual_plan"
+        }
+      ],
       "checks": [
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2026-12/",
-          "checkedAt": "2026-12-25T15:49:00.923Z",
+          "checkedAt": "2026-12-25T21:07:03.404Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h23",
           "sourceUrl": "https://www.paidon-pentelis.gr/features/efimeries/",
-          "checkedAt": "2026-12-25T15:49:02.840Z",
+          "checkedAt": "2026-12-25T21:07:04.141Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:01.136Z",
+          "checkedAt": "2026-12-25T21:07:03.972Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h0",
           "sourceUrl": "https://evaggelismos-hosp.gr/",
-          "checkedAt": "2026-12-25T15:49:00.137Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:05.545Z",
+          "status": "reported"
         }
       ],
-      "serverTime": "2026-12-25T15:49:02.840Z"
+      "serverTime": "2026-12-25T21:07:05.545Z"
     },
     {
       "date": "2026-12-25",
@@ -66,14 +75,14 @@
           "facilityId": "h5",
           "scope": "general",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z"
+          "checkedAt": "2026-12-25T21:07:02.785Z"
         },
         {
           "date": "2026-12-25",
           "facilityId": "h11",
           "scope": "general",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "start": "2026-12-25T06:00:00.000Z",
           "end": "2026-12-26T06:00:00.000Z"
         }
@@ -82,53 +91,53 @@
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2026-12/",
-          "checkedAt": "2026-12-25T15:49:00.923Z",
+          "checkedAt": "2026-12-25T21:07:03.404Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "reported"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "reported"
         },
         {
           "facilityId": "h23",
           "sourceUrl": "https://www.paidon-pentelis.gr/features/efimeries/",
-          "checkedAt": "2026-12-25T15:49:02.840Z",
+          "checkedAt": "2026-12-25T21:07:04.141Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:01.136Z",
+          "checkedAt": "2026-12-25T21:07:03.972Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h0",
           "sourceUrl": "https://evaggelismos-hosp.gr/",
-          "checkedAt": "2026-12-25T15:49:00.137Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:05.545Z",
+          "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:02.841Z"
+      "serverTime": "2026-12-25T21:07:05.546Z"
     },
     {
       "date": "2026-12-26",
@@ -138,14 +147,14 @@
           "facilityId": "h10",
           "scope": "general",
           "sourceUrl": "https://www.elpis.gr/system/files/2026-12/%CE%9F%CE%9C%CE%91%CE%94%CE%91%20%CE%95%CE%9A%CE%A4%CE%99%CE%9C%CE%97%CE%A3%CE%97%CE%A3%20%CE%95%CE%9B%CE%95%CE%93%CE%A7%CE%9F%CE%A5%20%CE%93%CE%95%CE%9D.%CE%95%CE%A6%CE%97%CE%9C%CE%95%CE%A1%CE%99%CE%91%CE%A3%2026-12-2026_0.pdf",
-          "checkedAt": "2026-12-25T15:48:59.801Z"
+          "checkedAt": "2026-12-25T21:07:02.704Z"
         },
         {
           "date": "2026-12-26",
           "facilityId": "thriasio",
           "scope": "general",
           "sourceUrl": "https://thriassio-hosp.gr/wp-content/uploads/2025/07/%CE%95%CF%86%CE%B7%CE%BC%CE%B5%CF%81%CE%B9%CE%AD%CF%82-2026.pdf",
-          "checkedAt": "2026-12-25T15:49:01.136Z",
+          "checkedAt": "2026-12-25T21:07:03.972Z",
           "basis": "annual_plan"
         }
       ],
@@ -153,53 +162,53 @@
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "reported"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2026-12/",
-          "checkedAt": "2026-12-25T15:49:00.923Z",
+          "checkedAt": "2026-12-25T21:07:03.404Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h23",
           "sourceUrl": "https://www.paidon-pentelis.gr/features/efimeries/",
-          "checkedAt": "2026-12-25T15:49:02.840Z",
+          "checkedAt": "2026-12-25T21:07:04.141Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:01.136Z",
+          "checkedAt": "2026-12-25T21:07:03.972Z",
           "status": "reported"
         },
         {
           "facilityId": "h0",
           "sourceUrl": "https://evaggelismos-hosp.gr/",
-          "checkedAt": "2026-12-25T15:49:00.137Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:05.545Z",
+          "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:02.863Z"
+      "serverTime": "2026-12-25T21:07:06.317Z"
     },
     {
       "date": "2026-12-27",
@@ -209,14 +218,14 @@
           "facilityId": "dromokaiteio",
           "scope": "general",
           "sourceUrl": "https://dromokaiteio.gov.gr/event/%ce%b5%cf%86%ce%b7%ce%bc%ce%b5%cf%81%ce%b5%cf%8d%ce%b5%ce%b9-641/",
-          "checkedAt": "2026-12-25T15:49:00.923Z"
+          "checkedAt": "2026-12-25T21:07:03.404Z"
         },
         {
           "date": "2026-12-27",
           "facilityId": "h23",
           "scope": "general",
           "sourceUrl": "https://www.paidon-pentelis.gr/wp-content/widget/efimeries2026.pdf",
-          "checkedAt": "2026-12-25T15:49:02.840Z",
+          "checkedAt": "2026-12-25T21:07:04.141Z",
           "basis": "annual_plan"
         }
       ],
@@ -224,53 +233,53 @@
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2026-12/",
-          "checkedAt": "2026-12-25T15:49:00.923Z",
+          "checkedAt": "2026-12-25T21:07:03.404Z",
           "status": "reported"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h23",
           "sourceUrl": "https://www.paidon-pentelis.gr/features/efimeries/",
-          "checkedAt": "2026-12-25T15:49:02.840Z",
+          "checkedAt": "2026-12-25T21:07:04.141Z",
           "status": "reported"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:01.136Z",
+          "checkedAt": "2026-12-25T21:07:03.972Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h0",
           "sourceUrl": "https://evaggelismos-hosp.gr/",
-          "checkedAt": "2026-12-25T15:49:00.137Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:05.545Z",
+          "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:02.864Z"
+      "serverTime": "2026-12-25T21:07:06.317Z"
     },
     {
       "date": "2026-12-28",
@@ -280,60 +289,68 @@
           "facilityId": "h5",
           "scope": "general",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z"
+          "checkedAt": "2026-12-25T21:07:02.785Z"
+        },
+        {
+          "date": "2026-12-28",
+          "facilityId": "h0",
+          "scope": "general",
+          "sourceUrl": "https://evaggelismos-hosp.gr/wp-content/uploads/files/efimeries/efimeries_2026.pdf",
+          "checkedAt": "2026-12-25T21:07:05.545Z",
+          "basis": "annual_plan"
         }
       ],
       "checks": [
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2026-12/",
-          "checkedAt": "2026-12-25T15:49:00.923Z",
+          "checkedAt": "2026-12-25T21:07:03.404Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "reported"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h23",
           "sourceUrl": "https://www.paidon-pentelis.gr/features/efimeries/",
-          "checkedAt": "2026-12-25T15:49:02.840Z",
+          "checkedAt": "2026-12-25T21:07:04.141Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:01.136Z",
+          "checkedAt": "2026-12-25T21:07:03.972Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h0",
           "sourceUrl": "https://evaggelismos-hosp.gr/",
-          "checkedAt": "2026-12-25T15:49:00.137Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:05.545Z",
+          "status": "reported"
         }
       ],
-      "serverTime": "2026-12-25T15:49:02.864Z"
+      "serverTime": "2026-12-25T21:07:06.317Z"
     },
     {
       "date": "2026-12-29",
@@ -343,7 +360,7 @@
           "facilityId": "h11",
           "scope": "general",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "start": "2026-12-29T12:30:00.000Z",
           "end": "2026-12-30T06:00:00.000Z"
         }
@@ -352,53 +369,53 @@
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2026-12/",
-          "checkedAt": "2026-12-25T15:49:00.923Z",
+          "checkedAt": "2026-12-25T21:07:03.404Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "reported"
         },
         {
           "facilityId": "h23",
           "sourceUrl": "https://www.paidon-pentelis.gr/features/efimeries/",
-          "checkedAt": "2026-12-25T15:49:02.840Z",
+          "checkedAt": "2026-12-25T21:07:04.141Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:01.136Z",
+          "checkedAt": "2026-12-25T21:07:03.972Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h0",
           "sourceUrl": "https://evaggelismos-hosp.gr/",
-          "checkedAt": "2026-12-25T15:49:00.137Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:05.545Z",
+          "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:02.864Z"
+      "serverTime": "2026-12-25T21:07:06.317Z"
     },
     {
       "date": "2026-12-30",
@@ -408,21 +425,21 @@
           "facilityId": "dromokaiteio",
           "scope": "general",
           "sourceUrl": "https://dromokaiteio.gov.gr/event/%ce%b5%cf%86%ce%b7%ce%bc%ce%b5%cf%81%ce%b5%cf%8d%ce%b5%ce%b9-642/",
-          "checkedAt": "2026-12-25T15:49:00.923Z"
+          "checkedAt": "2026-12-25T21:07:03.404Z"
         },
         {
           "date": "2026-12-30",
           "facilityId": "h5",
           "scope": "general",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z"
+          "checkedAt": "2026-12-25T21:07:02.785Z"
         },
         {
           "date": "2026-12-30",
           "facilityId": "thriasio",
           "scope": "general",
           "sourceUrl": "https://thriassio-hosp.gr/wp-content/uploads/2025/07/%CE%95%CF%86%CE%B7%CE%BC%CE%B5%CF%81%CE%B9%CE%AD%CF%82-2026.pdf",
-          "checkedAt": "2026-12-25T15:49:01.136Z",
+          "checkedAt": "2026-12-25T21:07:03.972Z",
           "basis": "annual_plan"
         }
       ],
@@ -430,53 +447,53 @@
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2026-12/",
-          "checkedAt": "2026-12-25T15:49:00.923Z",
+          "checkedAt": "2026-12-25T21:07:03.404Z",
           "status": "reported"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "reported"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h23",
           "sourceUrl": "https://www.paidon-pentelis.gr/features/efimeries/",
-          "checkedAt": "2026-12-25T15:49:02.840Z",
+          "checkedAt": "2026-12-25T21:07:04.141Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:01.136Z",
+          "checkedAt": "2026-12-25T21:07:03.972Z",
           "status": "reported"
         },
         {
           "facilityId": "h0",
           "sourceUrl": "https://evaggelismos-hosp.gr/",
-          "checkedAt": "2026-12-25T15:49:00.137Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:05.545Z",
+          "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:02.864Z"
+      "serverTime": "2026-12-25T21:07:06.318Z"
     },
     {
       "date": "2026-12-31",
@@ -485,53 +502,53 @@
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2026-12/",
-          "checkedAt": "2026-12-25T15:49:00.923Z",
+          "checkedAt": "2026-12-25T21:07:03.404Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h23",
           "sourceUrl": "https://www.paidon-pentelis.gr/features/efimeries/",
-          "checkedAt": "2026-12-25T15:49:02.840Z",
+          "checkedAt": "2026-12-25T21:07:04.141Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:01.136Z",
+          "checkedAt": "2026-12-25T21:07:03.972Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h0",
           "sourceUrl": "https://evaggelismos-hosp.gr/",
-          "checkedAt": "2026-12-25T15:49:00.137Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:05.545Z",
+          "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:02.864Z"
+      "serverTime": "2026-12-25T21:07:06.318Z"
     },
     {
       "date": "2027-01-01",
@@ -540,41 +557,41 @@
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2027-01/",
-          "checkedAt": "2026-12-25T15:49:04.099Z",
+          "checkedAt": "2026-12-25T21:07:07.396Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:03.967Z",
+          "checkedAt": "2026-12-25T21:07:07.138Z",
           "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:04.099Z"
+      "serverTime": "2026-12-25T21:07:07.396Z"
     },
     {
       "date": "2027-01-02",
@@ -584,48 +601,48 @@
           "facilityId": "dromokaiteio",
           "scope": "general",
           "sourceUrl": "https://dromokaiteio.gov.gr/event/%ce%b5%cf%86%ce%b7%ce%bc%ce%b5%cf%81%ce%b5%cf%8d%ce%b5%ce%b9-643/",
-          "checkedAt": "2026-12-25T15:49:04.099Z"
+          "checkedAt": "2026-12-25T21:07:07.396Z"
         }
       ],
       "checks": [
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2027-01/",
-          "checkedAt": "2026-12-25T15:49:04.099Z",
+          "checkedAt": "2026-12-25T21:07:07.396Z",
           "status": "reported"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "conflict"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:03.967Z",
+          "checkedAt": "2026-12-25T21:07:07.138Z",
           "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:04.100Z"
+      "serverTime": "2026-12-25T21:07:07.396Z"
     },
     {
       "date": "2027-01-03",
@@ -635,7 +652,7 @@
           "facilityId": "thriasio",
           "scope": "general",
           "sourceUrl": "https://thriassio-hosp.gr/wp-content/uploads/2026/05/%CE%95%CF%86%CE%B7%CE%BC%CE%B5%CF%81%CE%B9%CE%AD%CF%82_2027.pdf",
-          "checkedAt": "2026-12-25T15:49:03.967Z",
+          "checkedAt": "2026-12-25T21:07:07.138Z",
           "basis": "annual_plan"
         }
       ],
@@ -643,41 +660,41 @@
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2027-01/",
-          "checkedAt": "2026-12-25T15:49:04.099Z",
+          "checkedAt": "2026-12-25T21:07:07.396Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:03.967Z",
+          "checkedAt": "2026-12-25T21:07:07.138Z",
           "status": "reported"
         }
       ],
-      "serverTime": "2026-12-25T15:49:04.100Z"
+      "serverTime": "2026-12-25T21:07:07.396Z"
     },
     {
       "date": "2027-01-04",
@@ -686,41 +703,41 @@
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2027-01/",
-          "checkedAt": "2026-12-25T15:49:04.099Z",
+          "checkedAt": "2026-12-25T21:07:07.396Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:03.967Z",
+          "checkedAt": "2026-12-25T21:07:07.138Z",
           "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:04.100Z"
+      "serverTime": "2026-12-25T21:07:07.396Z"
     },
     {
       "date": "2027-01-05",
@@ -730,48 +747,48 @@
           "facilityId": "dromokaiteio",
           "scope": "general",
           "sourceUrl": "https://dromokaiteio.gov.gr/event/%ce%b5%cf%86%ce%b7%ce%bc%ce%b5%cf%81%ce%b5%cf%8d%ce%b5%ce%b9-644/",
-          "checkedAt": "2026-12-25T15:49:04.099Z"
+          "checkedAt": "2026-12-25T21:07:07.396Z"
         }
       ],
       "checks": [
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2027-01/",
-          "checkedAt": "2026-12-25T15:49:04.099Z",
+          "checkedAt": "2026-12-25T21:07:07.396Z",
           "status": "reported"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:03.967Z",
+          "checkedAt": "2026-12-25T21:07:07.138Z",
           "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:04.100Z"
+      "serverTime": "2026-12-25T21:07:07.397Z"
     },
     {
       "date": "2027-01-06",
@@ -780,41 +797,41 @@
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2027-01/",
-          "checkedAt": "2026-12-25T15:49:04.099Z",
+          "checkedAt": "2026-12-25T21:07:07.396Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "conflict"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:03.967Z",
+          "checkedAt": "2026-12-25T21:07:07.138Z",
           "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:04.100Z"
+      "serverTime": "2026-12-25T21:07:07.397Z"
     },
     {
       "date": "2027-01-07",
@@ -824,7 +841,7 @@
           "facilityId": "thriasio",
           "scope": "general",
           "sourceUrl": "https://thriassio-hosp.gr/wp-content/uploads/2026/05/%CE%95%CF%86%CE%B7%CE%BC%CE%B5%CF%81%CE%B9%CE%AD%CF%82_2027.pdf",
-          "checkedAt": "2026-12-25T15:49:03.967Z",
+          "checkedAt": "2026-12-25T21:07:07.138Z",
           "basis": "annual_plan"
         }
       ],
@@ -832,41 +849,41 @@
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2027-01/",
-          "checkedAt": "2026-12-25T15:49:04.099Z",
+          "checkedAt": "2026-12-25T21:07:07.396Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:03.967Z",
+          "checkedAt": "2026-12-25T21:07:07.138Z",
           "status": "reported"
         }
       ],
-      "serverTime": "2026-12-25T15:49:04.100Z"
+      "serverTime": "2026-12-25T21:07:07.397Z"
     },
     {
       "date": "2027-01-08",
@@ -876,48 +893,48 @@
           "facilityId": "dromokaiteio",
           "scope": "general",
           "sourceUrl": "https://dromokaiteio.gov.gr/event/%ce%b5%cf%86%ce%b7%ce%bc%ce%b5%cf%81%ce%b5%cf%8d%ce%b5%ce%b9-645/",
-          "checkedAt": "2026-12-25T15:49:04.099Z"
+          "checkedAt": "2026-12-25T21:07:07.396Z"
         }
       ],
       "checks": [
         {
           "facilityId": "h10",
           "sourceUrl": "https://www.elpis.gr/politis/efimeries",
-          "checkedAt": "2026-12-25T15:48:59.801Z",
+          "checkedAt": "2026-12-25T21:07:02.704Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "dromokaiteio",
           "sourceUrl": "https://dromokaiteio.gov.gr/events/category/efimeries/2027-01/",
-          "checkedAt": "2026-12-25T15:49:04.099Z",
+          "checkedAt": "2026-12-25T21:07:07.396Z",
           "status": "reported"
         },
         {
           "facilityId": "h5",
           "sourceUrl": "https://paidon-agiasofia.gr/for-parents-and-children/on-call-days",
-          "checkedAt": "2026-12-25T15:49:00.092Z",
+          "checkedAt": "2026-12-25T21:07:02.785Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "h14",
           "sourceUrl": "https://www.pammakaristos-hosp.gr/Εφημερίες/",
-          "checkedAt": "2026-12-25T15:48:59.773Z",
-          "status": "source_unavailable"
+          "checkedAt": "2026-12-25T21:07:03.907Z",
+          "status": "no_dated_publication"
         },
         {
           "facilityId": "h11",
           "sourceUrl": "https://www.korgialenio-benakio.gr/efimeries-2/",
-          "checkedAt": "2026-12-25T15:49:00.986Z",
+          "checkedAt": "2026-12-25T21:07:04.081Z",
           "status": "no_dated_publication"
         },
         {
           "facilityId": "thriasio",
           "sourceUrl": "https://thriassio-hosp.gr/programma-efhmeriwn/",
-          "checkedAt": "2026-12-25T15:49:03.967Z",
+          "checkedAt": "2026-12-25T21:07:07.138Z",
           "status": "no_dated_publication"
         }
       ],
-      "serverTime": "2026-12-25T15:49:04.100Z"
+      "serverTime": "2026-12-25T21:07:07.397Z"
     }
   ]
 }
